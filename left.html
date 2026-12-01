@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>炫酷垂直功能選單</title>
+    <!-- 引入 Font Awesome 經點圖標庫 -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    
+    <style>
+        /* 基礎全域樣式設定 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* 深色漸層背景，能讓霓虹發光效果更明顯 */
+            background: linear-gradient(135deg, #0f172a, #1e1b4b, #311042);
+            overflow: hidden;
+        }
+
+        /* 垂直選單外框（磨砂玻璃質感） */
+        .glass-menu {
+            position: relative;
+            width: 280px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* 功能選項基礎樣式 */
+        .menu-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        /* 圖標樣式 */
+        .menu-item i {
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        /* 每個選項獨立的霓虹主題色 (透過 CSS 變數) */
+        .menu-item:nth-child(1) { --clr: #00f2fe; } /* 青藍 */
+        .menu-item:nth-child(2) { --clr: #4facfe; } /* 寶藍 */
+        .menu-item:nth-child(3) { --clr: #f355da; } /* 魅紫 */
+        .menu-item:nth-child(4) { --clr: #ff007f; } /* 桃紅 */
+        .menu-item:nth-child(5) { --clr: #00ff87; } /* 螢光綠 */
+        .menu-item:nth-child(6) { --clr: #00ff87; } /* 螢光綠 */
+        /* 滑鼠懸停（Hover）特效 */
+        .menu-item:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px); /* 向右微調 */
+            box-shadow: 0 0 15px var(--clr), 
+                        inset 0 0 10px var(--clr);
+            text-shadow: 0 0 5px #fff, 0 0 10px var(--clr);
+        }
+
+        /* 懸停時圖標放大旋轉 */
+        .menu-item:hover i {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        /* 點擊瞬間的擴散粒子波紋 */
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            border-radius: 50%;
+            animation: rippleEffect 0.6s linear;
+        }
+
+        @keyframes rippleEffect {
+            0% {
+                width: 0px;
+                height: 0px;
+                opacity: 0.5;
+            }
+            100% {
+                width: 500px;
+                height: 500px;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+   <!-- 垂直功能選單 -->
+    <nav class="glass-menu">
+        <!-- data-url 屬性內填寫你要跳轉的目標網頁網址 -->
+        <a class="menu-item" data-url="https://example.com">
+            <i class="fa-solid fa-house"></i>
+            <span>黎氏映雪的選單</span>
+        </a>
+        <a class="menu-item" data-url="https://boba-breeze-app.lovable.app/">
+            <i class="fa-solid fa-house"></i>
+            <span>首頁總覽</span>
+        </a>
+        <a class="menu-item" data-url="https://reurl.cc/beLZqv">
+            <i class="fa-solid fa-user"></i>
+            <span>成績查詢</span>
+        </a>
+        <a class="menu-item" data-url="https://reurl.cc/NOVa15">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>黎氏映雪私人AL</span>
+        </a>
+        <a class="menu-item" data-url="https://example.com">
+            <i class="fa-solid fa-envelope"></i>
+            <span>訊息中心</span>
+        </a>
+        <a class="menu-item" data-url="https://example.com">
+            <i class="fa-solid fa-gear"></i>
+            <span>系統設定</span>
+        </a>
+    </nav>
+
+    <script>
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                // 阻止預防 A 標籤預設行為
+                e.preventDefault();
+                
+                const targetUrl = this.getAttribute('data-url');
+
+                // 1. 產生點擊炫酷波紋效果 (Ripple Effect)
+                const x = e.clientX - this.getBoundingClientRect().left;
+                const y = e.clientY - this.getBoundingClientRect().top;
+                
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                this.appendChild(ripple);
+
+                // 2. 延遲 400 毫秒跳轉，讓點擊波紋與發光動畫展現完畢後再切換網頁
+                setTimeout(() => {
+                    ripple.remove(); // 移除波紋元素
+                    if (targetUrl) {
+                       //window.location.href = targetUrl;                        
+                         window.open(targetUrl, 'rf'); //其他網頁,開在右邊的frame  
+                          window.open(targetUrl, '_blank'); // 如果想在「新分頁」打開，請用這行取代上一行    
+                     }                                    
+                }, 400);
+           });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
